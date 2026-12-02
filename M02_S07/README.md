@@ -20,7 +20,7 @@ En la sesión se construye un **Dataflow Gen2** que revisa, limpia y valida esos
 ## Práctica 0 · Conectar con el repositorio (10 minutos)
 No hace falta descargar ni subir nada: el dataflow lee los archivos directamente de este repositorio.
 
-1. En Fabric, crear un **Dataflow Gen2** llamado `df_calidad_personas`.
+1. En el área de trabajo de Fabric, crear un **Lakehouse** vacío llamado `lh_personas` (lo usará la Práctica 3 para guardar las cinco tablas finales) y un **Dataflow Gen2** llamado `df_calidad_personas`.
 2. **Probar sin código:** Obtener datos › **Texto/CSV** › Vínculo al archivo, pegar esta dirección y elegir autenticación **Anónima**:
    `https://raw.githubusercontent.com/epaezdata4all/evolve-people-analytics-datos/main/M02_S07/bronze/hris/gestoria_norte_empleados.csv`
    Si aparecen los empleados de la Gestoría Norte, la conexión funciona (esta consulta de prueba se puede borrar después).
@@ -36,7 +36,7 @@ Si al guardar aparece un error de tipos o de almacenamiento provisional, desmarc
 No hace falta licencia de Microsoft 365 ni de Office: basta un navegador y el acceso a Fabric.
 
 ## Opcional: trabajar desde el Lakehouse
-Para guardar los archivos originales en Fabric (capa Bronze), descargar el repositorio (**Code › Download ZIP**), crear el Lakehouse `lh_personas`, y en **Files** usar **⋯ › Cargar › Cargar carpeta** con la carpeta `M02_S07/bronze`. Después, la consulta `Bronze` se crea con **Obtener datos › Lakehouse** navegando a `Files/bronze`.
+Para guardar los archivos originales en Fabric (capa Bronze), descargar el repositorio (**Code › Download ZIP**) y, en **Files** del Lakehouse `lh_personas` creado en la Práctica 0, usar **⋯ › Cargar › Cargar carpeta** con la carpeta `M02_S07/bronze`. Después, la consulta `Bronze` se crea con **Obtener datos › Lakehouse** navegando a `Files/bronze`.
 
 ## Contenido de la carpeta
 ```
