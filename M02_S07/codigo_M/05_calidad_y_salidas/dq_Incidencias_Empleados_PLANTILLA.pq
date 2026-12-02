@@ -14,13 +14,14 @@ let
     Reglas = {
         [ReglaID = "DQ-E02", Prueba = (r) => List.Contains(IdsRepetidos, r[EmployeeID])],
         [ReglaID = "DQ-E03", Prueba = (r) => r[DepartamentoOrigen] = null],
-        // TODO · [ReglaID = "DQ-E04", Prueba = (r) => ...]   // Departamento informado en origen pero sin equivalencia en el catálogo
+        [ReglaID = "DQ-E04", Prueba = (r) => r[DepartamentoOrigen] <> null and r[Departamento] = null],
         [ReglaID = "DQ-E05", Prueba = (r) => r[FechaNacimiento] = null or r[FechaNacimiento] = #date(1900, 1, 1) or r[FechaNacimiento] > pFechaCorte],
         [ReglaID = "DQ-E06", Prueba = (r) => r[FechaAlta] = null],
-        // TODO · [ReglaID = "DQ-E07", Prueba = (r) => ...]   // Fecha de baja anterior a la fecha de alta (ojo con los null)
+        // TODO · Práctica 3: pedir a Copilot la regla DQ-E07 (fecha de baja anterior a la fecha de alta; ojo con los null)
+        // [ReglaID = "DQ-E07", Prueba = (r) => ...],
         [ReglaID = "DQ-E08", Prueba = (r) => (r[EstadoEmpleado] = "Activo" and r[FechaBaja] <> null) or (r[EstadoEmpleado] = "Baja" and r[FechaBaja] = null)],
-        // TODO · [ReglaID = "DQ-E09", Prueba = (r) => ...]   // ManagerID informado que no existe en IdsMaestro
-        // TODO · [ReglaID = "DQ-E10", Prueba = (r) => ...]   // Género vacío o no reconocido tras la traducción
+        [ReglaID = "DQ-E09", Prueba = (r) => r[ManagerID] <> null and not List.Contains(IdsMaestro, r[ManagerID])],
+        [ReglaID = "DQ-E10", Prueba = (r) => r[Género] = null],
         [ReglaID = "DQ-E11", Prueba = (r) => not FormatoValido(r[EmployeeID])]
     },
     Evaluar = (regla as record) as table =>
