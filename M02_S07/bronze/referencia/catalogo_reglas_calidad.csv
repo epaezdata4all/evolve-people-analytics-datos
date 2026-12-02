@@ -1,0 +1,17 @@
+ReglaID;Tabla;Dimension;Severidad;Descripcion;Accion
+DQ-E01;empleados;Unicidad;Baja;Fila duplicada exacta;Se elimina automáticamente y queda registrada
+DQ-E02;empleados;Unicidad;Alta;EmployeeID presente en más de una fuente;Cuarentena: confirmar el traslado con RRHH
+DQ-E03;empleados;Completitud;Alta;Departamento vacío;Cuarentena: solicitar el dato a la gestoría
+DQ-E04;empleados;Validez;Alta;Departamento fuera del catálogo;Cuarentena: ampliar el catálogo o corregir el origen
+DQ-E05;empleados;Validez;Media;Fecha de nacimiento vacía, centinela (1900) o futura;Se carga sin edad y se avisa
+DQ-E06;empleados;Validez;Alta;Fecha de alta vacía o no interpretable;Cuarentena
+DQ-E07;empleados;Consistencia;Alta;Fecha de baja anterior a la fecha de alta;Cuarentena
+DQ-E08;empleados;Consistencia;Media;Estado incoherente con la fecha de baja;Se carga y se avisa
+DQ-E09;empleados;Integridad referencial;Media;ManagerID inexistente en el maestro;Se carga y se avisa
+DQ-E10;empleados;Completitud;Baja;Género vacío o no reconocido;Se carga como desconocido
+DQ-E11;empleados;Validez;Alta;EmployeeID con formato distinto de EMP-00000;Cuarentena
+DQ-N01;nomina;Unicidad;Media;PayrollID repetido entre archivos;Se conserva la primera aparición
+DQ-N02;nomina;Integridad referencial;Alta;EmployeeID inexistente en el maestro;Cuarentena
+DQ-N03;nomina;Validez;Alta;Salario base vacío, cero o negativo;Cuarentena
+DQ-N04;nomina;Consistencia;Media;Devengo total distinto de la suma de conceptos;Se carga y se avisa
+DQ-N05;nomina;Razonabilidad;Alta;Devengo superior a pUmbralOutlier veces la mediana del empleado;Cuarentena
