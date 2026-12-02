@@ -1,6 +1,6 @@
 # Máster en People Analytics e IA · Evolve Academy · Curso 26-27
 
-Repositorio público con los **datos sintéticos** y los **kits de prácticas** del máster. Está pensado para que puedas trabajar sin licencia de Microsoft 365 ni Office: solo necesitas un navegador y tu acceso a Microsoft Fabric.
+Repositorio público con algunos **datos sintéticos** y **kits de prácticas** del máster. Está pensado para que puedas trabajar sin licencia de Microsoft 365 ni Office: solo necesitas un navegador y tu acceso a Microsoft Fabric.
 
 ## Sesiones disponibles
 
