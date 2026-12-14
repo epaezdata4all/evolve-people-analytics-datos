@@ -1,6 +1,6 @@
 # M02 · Sesión 7 · Taller de Dataflows Gen2, Power Query y código M
 
-Máster en People Analytics e IA · Evolve Academy · Lunes 14 de diciembre de 2026 · 3 horas (con 15 minutos de descanso)
+Máster en People Analytics e IA · Evolve Academy
 
 Material de esta sesión del Módulo 2 (Big Data en RRHH con Microsoft Fabric). Todos los datos son **ficticios**.
 
