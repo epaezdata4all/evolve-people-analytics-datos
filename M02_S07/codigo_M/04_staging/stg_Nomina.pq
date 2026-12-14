@@ -18,7 +18,7 @@ let
         {"SalarioBase", type number}, {"Complementos", type number}, {"Bonus", type number},
         {"Variable", type number}, {"HorasExtra", type number}, {"DevengoTotal", type number},
         {"RetencionIRPF", type number}, {"SeguridadSocial", type number}, {"Neto", type number}
-    }, "???"),   // TODO · ¿Qué configuración regional necesitan importes como 3801,36?
+    }, "ES-es"),   // TODO · ¿Qué configuración regional necesitan importes como 3801,36?
     Claves = Table.TransformColumns(Tipados, {
         {"EmployeeID", each Text.Upper(fnLimpiarTexto(_)), type nullable text},
         {"PayrollID", fnLimpiarTexto, type nullable text}
