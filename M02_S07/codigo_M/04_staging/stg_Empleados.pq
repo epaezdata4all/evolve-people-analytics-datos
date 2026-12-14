@@ -31,7 +31,7 @@ let
     DeptoOrigen = Table.RenameColumns(DeptoLimpio, {{"Departamento", "DepartamentoOrigen"}}),
     ConClave = Table.AddColumn(DeptoOrigen, "ClaveDepartamento", each if [DepartamentoOrigen] = null then null else Text.Lower([DepartamentoOrigen]), type nullable text),
     // TODO 3 · Departamento: ¿qué tipo de combinación conserva TODAS las filas aunque no estén en el catálogo?
-    Cruce = Table.NestedJoin(ConClave, {"ClaveDepartamento"}, ref_Departamentos, {"ClaveDepartamento"}, "Mapa", JoinKind.???),
+    Cruce = Table.NestedJoin(ConClave, {"ClaveDepartamento"}, ref_Departamentos, {"ClaveDepartamento"}, "Mapa", JoinKind.LeftOuter),
     Expandida = Table.ExpandTableColumn(Cruce, "Mapa", {"DepartamentoCanonico"}, {"Departamento"}),
     Columnas = Table.SelectColumns(Expandida, {
         "EmployeeID", "Nombre", "Apellidos", "Género", "FechaNacimiento", "Provincia", "CentroTrabajo",
